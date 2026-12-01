@@ -3,7 +3,7 @@
 #!author=Mixed
 #!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/startingad.png
 #!homepage=https://yfamilys.com
-# 由yfamilys.com自动维护 202611
+# 由yfamilys.com自动维护 202612
 [Rule]
 DOMAIN-SUFFIX,zzpush.58.com,REJECT
 DOMAIN-SUFFIX,zz.bdstatic.com,REJECT

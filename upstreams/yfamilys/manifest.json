@@ -280,7 +280,7 @@
       "title": "去广告轻量版",
       "group": "AdBlock",
       "source": "upstreams/yfamilys/sources/module-adlite.sgmodule",
-      "sha256": "eb2e1051ee7267c7288bfcec8dbb75f201a03a4e768790d7b88e8bcb9188719c",
+      "sha256": "775b043a98a5df70878486a05aefc3f651c67a3392e741c198af3e8b1c7ac039",
       "module": "Module/AdBlock/YFamily-adlite.sgmodule",
       "notes": [],
       "dependencies": [
@@ -317,7 +317,7 @@
       "title": "去广告融合版",
       "group": "AdBlock",
       "source": "upstreams/yfamilys/sources/module-startingad.sgmodule",
-      "sha256": "6026b63caf55e91d58663d299c1e385b80ee2e815435f68d60c84320f9c56aca",
+      "sha256": "69837f745814340db062357fc570f728ba03efe58529baeb3786f0beb9def650",
       "module": "Module/AdBlock/YFamily-startingad.sgmodule",
       "notes": [],
       "dependencies": [
@@ -379,7 +379,7 @@
       "title": "去广告融合版ultra",
       "group": "AdBlock",
       "source": "upstreams/yfamilys/sources/module-adultra.sgmodule",
-      "sha256": "8d83efde66d7de88c54376774dd12481840cbe2e20039d62f4186fd4fa51f812",
+      "sha256": "2dc2efc05e51eb1f60b4d5483b6d622490da580adb3f92c7d267ed82e383be85",
       "module": "Module/AdBlock/YFamily-adultra.sgmodule",
       "notes": [],
       "dependencies": [
@@ -441,7 +441,7 @@
       "title": "去广告融合版ultra+",
       "group": "AdBlock",
       "source": "upstreams/yfamilys/sources/module-adultraplus.sgmodule",
-      "sha256": "e90a06ba2bdb83c36f9ca3985b851b77647236fef71d2f9f1a5b95693bb5fb09",
+      "sha256": "4812cebdf8481c3913513546544536ef94cf47808dcec61f23c8d53af5dc04c4",
       "module": "Module/AdBlock/YFamily-adultraplus.sgmodule",
       "notes": [],
       "dependencies": [
