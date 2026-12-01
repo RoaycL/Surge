@@ -445,7 +445,7 @@
 | [黄油相机（yfamilys）](https://raw.githubusercontent.com/RoaycL/Surge/main/Module/Enhancement/YFamily-hyxj.sgmodule) | `YFamily-hyxj.sgmodule` | [导入](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FRoaycL%2FSurge%2Fmain%2FModule%2FEnhancement%2FYFamily-hyxj.sgmodule) | yfamilys 原生模块；黄油相机解锁会员 |
 | [🍿️ DualSubs: ▶️ YouTube（yfamilys）](https://raw.githubusercontent.com/RoaycL/Surge/main/Module/Enhancement/YFamily-ytbdualsub.sgmodule) | `YFamily-ytbdualsub.sgmodule` | [导入](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FRoaycL%2FSurge%2Fmain%2FModule%2FEnhancement%2FYFamily-ytbdualsub.sgmodule) | yfamilys 原生模块；YouTube字幕增强及双语模块 |
 
-## 去广告（281）
+## 去广告（282）
 
 | 名称 | 文件 | 一键导入 | 备注 |
 | --- | --- | --- | --- |
@@ -644,6 +644,7 @@
 | [瑞幸咖啡去广告](https://raw.githubusercontent.com/RoaycL/Surge/main/Module/AdBlock/LuckinCoffee_remove_ads.sgmodule) | `LuckinCoffee_remove_ads.sgmodule` | [导入](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FRoaycL%2FSurge%2Fmain%2FModule%2FAdBlock%2FLuckinCoffee_remove_ads.sgmodule) | 移除开屏广告、弹窗和各类横幅推广。 |
 | [番茄小说去广告（yfamilys）](https://raw.githubusercontent.com/RoaycL/Surge/main/Module/AdBlock/FanQieNovel.sgmodule) | `FanQieNovel.sgmodule` | [导入](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FRoaycL%2FSurge%2Fmain%2FModule%2FAdBlock%2FFanQieNovel.sgmodule) | yfamilys 原生模块；来自 yfamilys 的番茄小说去广告插件，自动跟随上游更新。含字节系广域拦截，可能影响其他字节系 App；HTTPS 重写需开启 MITM 并信任证书。 |
 | [番茄小说去广告（可莉）](https://raw.githubusercontent.com/RoaycL/Surge/main/Module/AdBlock/DragonRead_remove_ads.sgmodule) | `DragonRead_remove_ads.sgmodule` | [导入](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FRoaycL%2FSurge%2Fmain%2FModule%2FAdBlock%2FDragonRead_remove_ads.sgmodule) | 移除番茄小说开屏广告、移除文章底部和章末广告、移除听书页面广告、移除悬浮部件和底栏多余的福利标签。 |
+| [番茄小说去广告（合并精简版）](https://raw.githubusercontent.com/RoaycL/Surge/main/Module/AdBlock/FanQieNovel_Merged.sgmodule) | `FanQieNovel_Merged.sgmodule` | [导入](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FRoaycL%2FSurge%2Fmain%2FModule%2FAdBlock%2FFanQieNovel_Merged.sgmodule) | 原有模块；合并可莉版与 yfamilys 版规则，移除失效硬编码 IP、过宽误伤规则与冗余 MITM，补充 2026-12 番茄小说 7.4.7 实测漏网域名并统一启用 extended-… |
 | [百度地图去广告](https://raw.githubusercontent.com/RoaycL/Surge/main/Module/AdBlock/BaiduMap_remove_ads.sgmodule) | `BaiduMap_remove_ads.sgmodule` | [导入](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FRoaycL%2FSurge%2Fmain%2FModule%2FAdBlock%2FBaiduMap_remove_ads.sgmodule) | 移除开屏广告、出行页面推广、周边页面推广、打车页面推广，精简我的页面。此插件需要IPA签名方可使用，App Store用户请勿使用此插件，务必点击下方主页链接查看详细教程。 |
 | [百度文库去广告](https://raw.githubusercontent.com/RoaycL/Surge/main/Module/AdBlock/BaiduWenku_remove_ads.sgmodule) | `BaiduWenku_remove_ads.sgmodule` | [导入](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FRoaycL%2FSurge%2Fmain%2FModule%2FAdBlock%2FBaiduWenku_remove_ads.sgmodule) | 移除开屏广告、横幅广告、弹窗广告、信息流推广、搜索发现、热门搜索、资料库搜索推荐，精简我的页面。 |
 | [百度网盘去广告](https://raw.githubusercontent.com/RoaycL/Surge/main/Module/AdBlock/BaiduNetDisk_remove_ads.sgmodule) | `BaiduNetDisk_remove_ads.sgmodule` | [导入](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FRoaycL%2FSurge%2Fmain%2FModule%2FAdBlock%2FBaiduNetDisk_remove_ads.sgmodule) | 移除开屏广告、首页卡片广告、传输页面广告、各类弹窗，精简侧拉抽屉和我的页面。 |

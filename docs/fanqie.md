@@ -1,13 +1,18 @@
 # 番茄小说去广告
 
-保留两个独立版本，首页和模块名称均标明来源。请选择其中一个启用，避免两套规则叠加后难以排查问题。
+仓库提供三个版本（首页和模块名称均标明来源）。请选择其中一个启用，避免多套规则叠加后难以排查问题。
 
 | 版本 | 模块 | 上游 | 当前处理方式 | 自动同步 |
 | --- | --- | --- | --- | --- |
+| 合并精简版（推荐） | [FanQieNovel_Merged.sgmodule](../Module/AdBlock/FanQieNovel_Merged.sgmodule) | 合并可莉版、yfamilys 版与 2026-12 实测抓包 | 53 条精准拦截规则，统一启用 `extended-matching`，移除失效硬编码 IP / 广域误伤规则 / 冗余 MITM | 手动维护 |
 | 可莉 | [DragonRead_remove_ads.sgmodule](../Module/AdBlock/DragonRead_remove_ads.sgmodule) | [RoaycL/fkikelee](https://github.com/RoaycL/fkikelee/blob/main/lpx/DragonRead_remove_ads.lpx) | 34 条精准域名拦截，无脚本、无 MITM | `Sync FKIKelee Loon modules`，每 6 小时 |
 | yfamilys / zqzess | [FanQieNovel.sgmodule](../Module/AdBlock/FanQieNovel.sgmodule) | [yfamilys](https://yfamilys.com/module/fanqie.module) | 30 条去重分流规则、14 条 URL 重写，需要 MITM | `Sync yfamilys Surge modules`，每 6 小时 |
 
 ## 安装地址
+
+合并精简版（推荐）：
+
+https://raw.githubusercontent.com/RoaycL/Surge/main/Module/AdBlock/FanQieNovel_Merged.sgmodule
 
 可莉版：
 

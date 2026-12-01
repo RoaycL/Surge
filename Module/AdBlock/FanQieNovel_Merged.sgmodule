@@ -1,0 +1,72 @@
+#!name=番茄小说去广告（合并精简版）
+#!desc=合并可莉版与 yfamilys 版规则，移除失效硬编码 IP、过宽误伤规则与冗余 MITM，补充 2026-12 番茄小说 7.4.7 实测漏网域名并统一启用 extended-matching（防止绕过 DNS 直连穿透）。注：v7.4.7 阅读内 6 秒广告与底部广告卡片已并入带 SSL Pinning 的 api5-normal-*.fqnovel.com，纯网络层代理无法解密移除。
+#!author=可莉🅥、zqzess；合并与实测维护：RoaycL
+#!category=去广告
+#!homepage=https://github.com/RoaycL/Surge/blob/main/docs/fanqie.md
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DragonRead.png
+#!date=2026-12-01 20:05:00
+
+[Rule]
+# > 番茄小说日志、监控与视频广告流
+DOMAIN-WILDCARD,log*-applog*.fqnovel.com,REJECT,extended-matching
+DOMAIN-WILDCARD,rtlog*-applog*.fqnovel.com,REJECT,extended-matching
+DOMAIN-WILDCARD,mon*-misc*.fqnovel.com,REJECT,extended-matching
+# 若在番茄小说内观看短剧，可注释下一条
+DOMAIN-WILDCARD,v*-novelapp.fqnovelvod.com,REJECT,extended-matching
+
+# > 字节 HTTPDNS、穿山甲、广告素材与视频流
+DOMAIN,dig.bdurl.net,REJECT,extended-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT,extended-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT,extended-matching
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT,extended-matching
+DOMAIN-WILDCARD,p*-ad-sign.byteimg.com,REJECT,extended-matching
+DOMAIN-WILDCARD,v*-novelapp.ixigua.com,REJECT,extended-matching
+DOMAIN-WILDCARD,*default.ixigua.com,REJECT,extended-matching
+DOMAIN-SUFFIX,ecombdapi.com,REJECT,extended-matching
+DOMAIN-SUFFIX,ecombdimg.com,REJECT,extended-matching
+DOMAIN-SUFFIX,byteorge.com,REJECT,extended-matching
+DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT,extended-matching
+DOMAIN,activity-ag.awemeughun.com,REJECT,extended-matching
+DOMAIN,api.iegadp.qq.com,REJECT,extended-matching
+DOMAIN,cddp-track.aligames.com,REJECT,extended-matching
+
+# > snssdk 广告、配置与增值节点（含区域节点）
+DOMAIN,i.snssdk.com,REJECT,extended-matching
+DOMAIN-WILDCARD,i-*.snssdk.com,REJECT,extended-matching
+DOMAIN,is.snssdk.com,REJECT,extended-matching
+DOMAIN-WILDCARD,is-*.snssdk.com,REJECT,extended-matching
+DOMAIN,vas.snssdk.com,REJECT,extended-matching
+DOMAIN-WILDCARD,vas-*.snssdk.com,REJECT,extended-matching
+DOMAIN,effect.snssdk.com,REJECT,extended-matching
+DOMAIN,mcs.snssdk.com,REJECT,extended-matching
+DOMAIN,security.snssdk.com,REJECT,extended-matching
+DOMAIN,security-lq.snssdk.com,REJECT,extended-matching
+DOMAIN,tnc3-alisc1.snssdk.com,REJECT,extended-matching
+DOMAIN,tnc3-aliec2.snssdk.com,REJECT,extended-matching
+
+# > zijieapi 广告、福利、实验与埋点节点（精准通配，避免误伤其他字节 App）
+DOMAIN-WILDCARD,ads*-*.zijieapi.com,REJECT,extended-matching
+DOMAIN-WILDCARD,polaris*-*.zijieapi.com,REJECT,extended-matching
+DOMAIN-WILDCARD,saveu*-*.zijieapi.com,REJECT,extended-matching
+DOMAIN-WILDCARD,abtest*-*.zijieapi.com,REJECT,extended-matching
+DOMAIN-WILDCARD,minigame*-*.zijieapi.com,REJECT,extended-matching
+DOMAIN-WILDCARD,gecko*.zijieapi.com,REJECT,extended-matching
+DOMAIN-WILDCARD,mssdk*-*.zijieapi.com,REJECT,extended-matching
+DOMAIN,applog.zijieapi.com,REJECT,extended-matching
+DOMAIN,feedback-c.zijieapi.com,REJECT,extended-matching
+DOMAIN,ma.zijieapi.com,REJECT,extended-matching
+DOMAIN,mssdk.zijieapi.com,REJECT,extended-matching
+DOMAIN,timon.zijieapi.com,REJECT,extended-matching
+DOMAIN,vcs.zijieapi.com,REJECT,extended-matching
+
+# > 推广、监控与直播引流组件
+DOMAIN,zlink.ugsdk.cn,REJECT,extended-matching
+DOMAIN,mon.toutiaocloud.com,REJECT,extended-matching
+DOMAIN,mon.toutiaocloud.net,REJECT,extended-matching
+DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com,REJECT,extended-matching
+DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com,REJECT,extended-matching
+DOMAIN,p3-developer.bytemaimg.com,REJECT,extended-matching
+DOMAIN,webcast-open.douyin.com,REJECT,extended-matching
+DOMAIN-WILDCARD,webcast*-open*.douyin.com,REJECT,extended-matching
+DOMAIN,p3-webcast-sign.douyinpic.com,REJECT,extended-matching
+DOMAIN,p11-webcast-sign.douyinpic.com,REJECT,extended-matching
