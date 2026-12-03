@@ -3,7 +3,7 @@
 #!author=Mixed
 #!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/startingad.png
 #!homepage=https://yfamilys.com
-# 由yfamilys.com自动维护 202611
+# 由yfamilys.com自动维护 202612
 #!arguments=displayUpList:"show",purifyComment:true,optimizeRequest:"",sponsorBlock:#,logLevel:"off",removePinnedArticles:false,removeAllBanners:false,MY:false,DT:false,FX:false,PRGG:false,PRRK:false,PRDRD:false,PRSCVPT:false,PRST:false,PRRR:false,HMPR:false,PRMST:false,PRCN:false,per_filter_video_thread:"true"
 [Rule]
 DOMAIN-SUFFIX,zzpush.58.com,REJECT

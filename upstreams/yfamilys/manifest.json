@@ -577,7 +577,7 @@
       "title": "去广告融合版ultra max",
       "group": "AdBlock",
       "source": "upstreams/yfamilys/sources/module-adultramax.sgmodule",
-      "sha256": "d5db84e5fa0d8be8f5aa37d3f017ee47015353f978191d2ffef22addef163678",
+      "sha256": "cf74f9c13ad344690c32ea5a9e0de6782a654e4160c97c9840c3cf210c95b2b2",
       "module": "Module/AdBlock/YFamily-adultramax.sgmodule",
       "notes": [],
       "dependencies": [
