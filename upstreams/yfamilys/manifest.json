@@ -441,11 +441,10 @@
       "title": "去广告融合版ultra+",
       "group": "AdBlock",
       "source": "upstreams/yfamilys/sources/module-adultraplus.sgmodule",
-      "sha256": "4812cebdf8481c3913513546544536ef94cf47808dcec61f23c8d53af5dc04c4",
+      "sha256": "3a35ec74edada289383474430fcdb92ae46055f58807bc5626391a2870a8c6e7",
       "module": "Module/AdBlock/YFamily-adultraplus.sgmodule",
       "notes": [],
       "dependencies": [
-        "https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js",
         "https://raw.githubusercontent.com/Sliverkiss/QuantumultX/main/AdBlock/xmApp/xmApp.js",
         "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/shunfeng_json.js",
         "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/replace-body.js",
@@ -577,11 +576,10 @@
       "title": "去广告融合版ultra max",
       "group": "AdBlock",
       "source": "upstreams/yfamilys/sources/module-adultramax.sgmodule",
-      "sha256": "cf74f9c13ad344690c32ea5a9e0de6782a654e4160c97c9840c3cf210c95b2b2",
+      "sha256": "c2c7ca8a111b8435f1351e364ed38b1db6da85dcf92fc806355cef1e8fa2ccdd",
       "module": "Module/AdBlock/YFamily-adultramax.sgmodule",
       "notes": [],
       "dependencies": [
-        "https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js",
         "https://raw.githubusercontent.com/Sliverkiss/QuantumultX/main/AdBlock/xmApp/xmApp.js",
         "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/shunfeng_json.js",
         "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/replace-body.js",
@@ -1887,17 +1885,16 @@
       "title": "spotify",
       "group": "Enhancement",
       "source": "upstreams/yfamilys/sources/sgmodule-spotifyVIP.sgmodule",
-      "sha256": "1dad10f8a38adc2274f9a64fb0e41fc4e7a67e60661dc60514295931dc66c45a",
+      "sha256": "b3f66c4ea11ffff5bbfe6c22b79a3f456b970ef9dfc7080b778a64340e9c6030",
       "module": "Module/Enhancement/YFamily-spotifyVIP.sgmodule",
       "notes": [
-        "将 Spotify 远程配置开关转为 Surge 注释前缀参数；默认关闭远程处理，保留本地回退和原脚本地址。"
+        "移除 Spotify 首页脚本未声明的 Loon 播客推荐参数；保留上游默认行为（不隐藏播客推荐）。"
       ],
       "dependencies": [
         "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-gabo.js",
         "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoSearchAd.js",
         "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoHomeAd.js",
         "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoScrollAd.js",
-        "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-proto-eevee.js",
         "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-proto-ev3.js"
       ]
     },
