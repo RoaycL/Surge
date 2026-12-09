@@ -441,10 +441,11 @@
       "title": "去广告融合版ultra+",
       "group": "AdBlock",
       "source": "upstreams/yfamilys/sources/module-adultraplus.sgmodule",
-      "sha256": "3a35ec74edada289383474430fcdb92ae46055f58807bc5626391a2870a8c6e7",
+      "sha256": "344379484086d2f7b480b63f524fb3cf1dd14a097803989ee497df34442543bb",
       "module": "Module/AdBlock/YFamily-adultraplus.sgmodule",
       "notes": [],
       "dependencies": [
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js",
         "https://raw.githubusercontent.com/Sliverkiss/QuantumultX/main/AdBlock/xmApp/xmApp.js",
         "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/shunfeng_json.js",
         "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/replace-body.js",
