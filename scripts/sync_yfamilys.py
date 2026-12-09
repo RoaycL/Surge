@@ -118,6 +118,15 @@ def render_module(item, source):
             sec = stripped.strip('[]'); body.append('[' + ('MITM' if sec == 'MitM' else sec) + ']'); continue
         if not stripped or stripped.startswith(('#',';','//')): body.append(line); continue
         if sec == 'Script':
+            if (stem == 'spotifyVIP'
+                    and re.match(r'^\s*Spotify home ads\s*=\s*type=http-response\b', line)
+                    and 'https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoHomeAd.js' in line
+                    and not re.search(r'(?:^|,)\s*hide_podcast_recs\s*:', meta.get('arguments', ''))):
+                # This Loon handler expects an object. Surge only passes a string.
+                # Keep its default off instead of advertising an inert switch.
+                line, count = re.subn(r',\s*argument=hide_podcast_recs="\{\{\{hide_podcast_recs\}\}\}"\s*$', '', line)
+                if count:
+                    notes.append('移除 Spotify 首页脚本未声明的 Loon 播客推荐参数；保留上游默认行为（不隐藏播客推荐）。')
             if stem == 'spotifyVIP' and re.match(r'^\s*\{\{\{spot_remote_config\}\}\}\s*[^=]+\s*=\s*type=http-response\b', line):
                 spotify_remote_control = True
             mixed = re.fullmatch(r'([^=]+)=type=http-response,pattern=(.+?) url script-(request|response)-(body|header) (https?://\S+)',line)

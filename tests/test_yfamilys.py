@@ -40,6 +40,21 @@ class YFamilyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'unreviewed Spotify remote control'):
             render_module(item,self.spotify_source('#!arguments=spot_remote_config:unexpected\n'))
 
+    def test_spotify_undeclared_loon_podcast_argument_keeps_default_off(self):
+        item={'url':'https://yfamilys.com/sgmodule/spotifyVIP.sgmodule','title':'Spotify'}
+        script='https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoHomeAd.js'
+        home=f'Spotify home ads = type=http-response, pattern=^https://example.com/home, script-path={script}, requires-body=true, timeout=10'
+        source='#!name=Spotify Premium\n[Script]\n'+home+', argument=hide_podcast_recs="{{{hide_podcast_recs}}}"\n'
+        _, out, _, notes = render_module(item, source)
+        self.assertIn(home+'\n', out)
+        self.assertNotIn('argument=hide_podcast_recs', native_text(out))
+        self.assertTrue(any('不隐藏播客推荐' in note for note in notes))
+        _, unfamiliar, _, _ = render_module(item, source.replace('spot-NoHomeAd.js', 'new.js'))
+        with self.assertRaisesRegex(ValueError, 'undeclared parameters'):
+            native_text(unfamiliar)
+        _, declared, _, _ = render_module(item, '#!arguments=hide_podcast_recs:false\n'+source)
+        self.assertIn('argument=hide_podcast_recs="false"', native_text(declared))
+
     def test_spotify_adapter_does_not_default_unknown_parameters(self):
         item={'url':'https://yfamilys.com/module/other.module','title':'Other'}
         _,out,_,_=render_module(item,self.spotify_source())
