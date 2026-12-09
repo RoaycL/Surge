@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,9 +23,10 @@ SOURCES = {
     'Weibo': 'https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/weibo.snippet',
     'TxvideoAD': 'https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TxvideoAD.snippet',
 }
+WEIBO_MISSING_SCRIPT = 'https://raw.githubusercontent.com/Keywos/rule/master/script/weibo_us/js/index.js'
 SCRIPT_ALLOWLIST = {
     'https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/hlwxx_remove_ads.js',
-    'https://raw.githubusercontent.com/Keywos/rule/master/script/weibo_us/js/index.js',
+    WEIBO_MISSING_SCRIPT,
     'https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/template/req_replace_body.js',
     'https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js',
     'https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_main.js',
@@ -339,17 +341,56 @@ def validate(outputs):
         subprocess.run(['node', '-e', 'JSON.parse(require("fs").readFileSync(0,"utf8")).forEach(p=>new RegExp(p))'], input=json.dumps(patterns), text=True, check=True)
 
 
+def retained_weibo():
+    paths = ('upstreams/Weibo.snippet', 'Module/AdBlock/Weibo.sgmodule',
+             'JS/Weibo.surge.js')
+    files = {path: (ROOT / path).read_text() for path in paths}
+    source = SOURCES['Weibo']
+    _, _, routes, _ = parse_qx(files[paths[0]])
+    deps = [source]
+    if any(r['action'] == 'echo-response' for r in routes):
+        deps.append(ECHO_DICT)
+    deps.extend(dict.fromkeys(r['arg'] for r in routes if r['action'].startswith('script-')))
+    previous = json.loads((ROOT / 'upstreams/lock.json').read_text())['sha256']
+    if previous[source] != sha(files[paths[0]]):
+        raise ValueError('Retained Weibo snippet does not match the previously published lockfile')
+    return files, {url: previous[url] for url in deps}
+
+
+def build_outputs(offline=False):
+    fetch = Fetcher(offline)
+    outputs = {}
+    retained_hashes = {}
+    for name, url in SOURCES.items():
+        saved_manifest = fetch.manifest.copy()
+        try:
+            text = fetch.get(url)
+            converted = convert_tx(text, fetch) if name == 'TxvideoAD' else convert(name, text, fetch)
+        except HTTPError as error:
+            if offline or name != 'Weibo' or error.code != 404 or error.url != WEIBO_MISSING_SCRIPT:
+                raise
+            retained, recorded = retained_weibo()
+            for dep, digest in recorded.items():
+                if dep in saved_manifest and saved_manifest[dep] != digest:
+                    raise ValueError('A dependency shared with retained Weibo changed: ' + dep)
+            retained_hashes.update(recorded)
+            fetch.manifest = {**saved_manifest, **recorded}
+            outputs.update(retained)
+            print(f'::warning title=Weibo not refreshed::Upstream HTTP 404 at {error.url}; keeping last validated Weibo version.', flush=True)
+        else:
+            outputs['upstreams/' + name + '.snippet'] = text
+            outputs.update(converted)
+    if any(fetch.manifest.get(dep) != digest for dep, digest in retained_hashes.items()):
+        raise ValueError('A dependency shared with retained Weibo changed')
+    outputs['upstreams/lock.json'] = json.dumps({'sha256': fetch.manifest, 'static_sources': []}, indent=2, ensure_ascii=False) + '\n'
+    return outputs, len(fetch.manifest)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--offline', action='store_true', help='Use an explicitly prefilled local cache; never fall back to it on network failure')
     args = parser.parse_args()
-    fetch = Fetcher(args.offline)
-    outputs = {}
-    for name, url in SOURCES.items():
-        text = fetch.get(url)
-        outputs['upstreams/' + name + '.snippet'] = text
-        outputs.update(convert_tx(text, fetch) if name == 'TxvideoAD' else convert(name, text, fetch))
-    outputs['upstreams/lock.json'] = json.dumps({'sha256': fetch.manifest, 'static_sources': []}, indent=2, ensure_ascii=False) + '\n'
+    outputs, sources_in_lock = build_outputs(args.offline)
     validate(outputs)
     changed = []
     for name, content in outputs.items():
@@ -365,7 +406,7 @@ def main():
         if (ROOT / rel).exists() and rel not in outputs:
             (ROOT / rel).unlink()
             changed.append(rel + ' (removed; native jq/Map Local)')
-    print(json.dumps({'changed': changed, 'sources_checked': len(fetch.manifest)}, ensure_ascii=False))
+    print(json.dumps({'changed': changed, 'sources_in_lock': sources_in_lock}, ensure_ascii=False))
 
 
 if __name__ == '__main__':

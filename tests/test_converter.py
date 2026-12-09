@@ -9,6 +9,37 @@ spec.loader.exec_module(converter)
 
 
 class ConverterTests(unittest.TestCase):
+    def test_weibo_known_404_keeps_snapshot_and_other_modules_proceed(self):
+        import json
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+
+        class Fetch:
+            def __init__(self, offline):
+                self.manifest = {}
+
+            def get(self, url):
+                self.manifest[url] = 'new'
+                return 'new input'
+
+        def convert(name, text, fetch):
+            if name == 'Weibo':
+                raise HTTPError(converter.WEIBO_MISSING_SCRIPT, 404, 'Not Found', None, None)
+            return {f'test-{name}': text}
+
+        with patch.object(converter, 'Fetcher', Fetch), patch.object(converter, 'convert', side_effect=convert), patch.object(converter, 'convert_tx', return_value={'test-TxvideoAD': 'new input'}):
+            outputs, _ = converter.build_outputs()
+            with self.assertRaises(HTTPError):
+                converter.build_outputs(offline=True)
+        for path in ('upstreams/Weibo.snippet', 'Module/AdBlock/Weibo.sgmodule', 'JS/Weibo.surge.js'):
+            self.assertEqual(outputs[path], (converter.ROOT / path).read_text())
+        self.assertEqual(outputs['test-Pinduoduo'], 'new input')
+        self.assertEqual(outputs['test-TxvideoAD'], 'new input')
+        recorded = json.loads(outputs['upstreams/lock.json'])['sha256']
+        old = json.loads((converter.ROOT / 'upstreams/lock.json').read_text())['sha256']
+        self.assertEqual(recorded[converter.SOURCES['Weibo']], old[converter.SOURCES['Weibo']])
+        self.assertEqual(recorded[converter.WEIBO_MISSING_SCRIPT], old[converter.WEIBO_MISSING_SCRIPT])
+
     def test_unknown_action_fails(self):
         with self.assertRaises(ValueError):
             converter.parse_qx('^https://test url unsupported-new-action\nhostname = test')

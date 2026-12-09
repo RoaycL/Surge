@@ -57,6 +57,23 @@ class YFamilyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'HTML response'):
                 get_text('https://yfamilys.com/module/test.module')
 
+    def test_existing_forbidden_snapshot_requires_matching_digest(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        from sync_yfamilys import source_snapshot
+
+        item, text = self.source('hkzx.module')
+
+        def forbidden(url):
+            raise ValueError('download blocked') from HTTPError(url, 403, 'Forbidden', None, None)
+
+        with patch('sync_yfamilys.get_text', side_effect=forbidden):
+            self.assertEqual(source_snapshot(item, item['source'], item, False), text)
+            with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
+                source_snapshot(item, item['source'], {**item, 'sha256': 'incorrect'}, False)
+            with self.assertRaisesRegex(ValueError, 'download blocked'):
+                source_snapshot(item, item['source'], None, False)
+
     def test_rate_limit_respects_upstream_retry_after(self):
         import io
         from unittest.mock import patch

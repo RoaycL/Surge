@@ -180,6 +180,24 @@ def render_module(item, source):
 def write(path, text):
     p = ROOT / path; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(text)
 
+def source_snapshot(item, rel, previous, offline):
+    if offline:
+        return (ROOT / rel).read_text()
+    try:
+        return get_text(item['url'])
+    except ValueError as error:
+        http = error.__cause__
+        if not isinstance(http, HTTPError) or http.code not in (403, 404) or not previous:
+            raise
+        if previous['source'] != rel or not (ROOT / rel).is_file():
+            raise
+        text = (ROOT / rel).read_text()
+        if digest(text) != previous['sha256']:
+            raise ValueError('Previous snapshot checksum mismatch: ' + item['url']) from error
+        print(f"::warning title=yfamilys source not refreshed::HTTP {http.code} at {item['url']}; using last verified source.", flush=True)
+        return text
+
+
 def sync(offline=False):
     if offline:
         items = json.loads((SNAPSHOT / 'index.json').read_text())
@@ -193,8 +211,7 @@ def sync(offline=False):
         if item['url'] in previous:
             item = {**item, 'group': previous[item['url']]['group']}
         rel = 'upstreams/yfamilys/sources/' + urlsplit(item['url']).path.strip('/').replace('/','-')
-        if offline: text = (ROOT / rel).read_text()
-        else: text = get_text(item['url'])
+        text = source_snapshot(item, rel, previous.get(item['url']), offline)
         dest, rendered, group, notes = render_module(item,text)
         dependencies = list(dict.fromkeys(re.findall(r'script-path\s*=\s*(https?://[^,\s]+)',rendered)))
         return {**item, 'source':rel,'sha256':digest(text),'module':dest,'group':group,'notes':notes,'dependencies':dependencies}, text, rendered
@@ -214,7 +231,7 @@ def sync(offline=False):
     write('upstreams/yfamilys/index.json',json.dumps(items,ensure_ascii=False,indent=2)+'\n')
     manifest = {'index':INDEX,'modules':[m for m,_,_ in results]}
     write('upstreams/yfamilys/manifest.json',json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-    lines = ['# yfamilys 模块目录','','来源：[Surge 页面]('+INDEX+')。按 URL 去重，模块与面板共 '+str(len(items))+' 个；不包含页面的两份完整配置。', '', '模块保留原作者署名，添加来源标识和分类；外部脚本继续使用原链接。原文快照、SHA-256、脚本依赖及适配说明记录在 `upstreams/yfamilys/manifest.json`。', '', '`Sync yfamilys Surge modules` 每 6 小时读取页面并同步全部模块；任一下载或适配失败即停止发布，保留上一次有效版本。也可在 Actions 手动运行。', '', '代码推送仅重新生成并校验已有快照；定时和手动运行才下载上游，避免反复批量请求。', '', '融合版与同类单 App 模块请择一使用，避免重复的脚本标识和规则覆盖。', '', '语法通过不代表第三方脚本仍可下载，也不代表各 App 功能已实测；账户、订阅、定位等参数须按模块说明自行填写。同一 App 的不同来源模块不要重复启用。', '', '| 名称 | 模块 | 适配说明 |','| --- | --- | --- |']
+    lines = ['# yfamilys 模块目录','','来源：[Surge 页面]('+INDEX+')。按 URL 去重，模块与面板共 '+str(len(items))+' 个；不包含页面的两份完整配置。', '', '模块保留原作者署名，添加来源标识和分类；外部脚本继续使用原链接。原文快照、SHA-256、脚本依赖及适配说明记录在 `upstreams/yfamilys/manifest.json`。', '', '`Sync yfamilys Surge modules` 每 6 小时读取页面并同步全部模块；单个已有模块返回 HTTP 403/404 时，会提示并保留校验过的旧快照；新模块下载失败、其他下载错误或适配失败仍停止发布。也可在 Actions 手动运行。', '', '代码推送仅重新生成并校验已有快照；定时和手动运行才下载上游，避免反复批量请求。', '', '融合版与同类单 App 模块请择一使用，避免重复的脚本标识和规则覆盖。', '', '语法通过不代表第三方脚本仍可下载，也不代表各 App 功能已实测；账户、订阅、定位等参数须按模块说明自行填写。同一 App 的不同来源模块不要重复启用。', '', '| 名称 | 模块 | 适配说明 |','| --- | --- | --- |']
     for m,_,_ in results:
         esc=lambda s:s.replace('|','\\|').replace('\n',' ')
         lines.append('| ['+esc(m['title'])+']('+m['url']+') | ['+Path(m['module']).name+'](../'+m['module']+') | '+esc('；'.join(m['notes']))+' |')
