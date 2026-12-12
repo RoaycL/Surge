@@ -441,7 +441,7 @@
       "title": "去广告融合版ultra+",
       "group": "AdBlock",
       "source": "upstreams/yfamilys/sources/module-adultraplus.sgmodule",
-      "sha256": "344379484086d2f7b480b63f524fb3cf1dd14a097803989ee497df34442543bb",
+      "sha256": "1d6181b0d173c633353ac6a9ff036bb8cc24e8cba144b010b4a7900f85a702fb",
       "module": "Module/AdBlock/YFamily-adultraplus.sgmodule",
       "notes": [],
       "dependencies": [
@@ -456,6 +456,7 @@
         "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/smzdm_json.js",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/picc/picc_ads.js",
         "https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ccblife.js",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/X/X_ads.js",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhangshanggongjiao.js",
         "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/zhangshanggongjiao.js",
         "https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js",
