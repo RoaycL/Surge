@@ -14,27 +14,27 @@
 
 | 名称 | 模块 | 适配说明 |
 | --- | --- | --- |
-| [🎨面板·美国汽车消费者报告](https://yfamilys.com/sgmodule/car.sgmodule) | [YFamily-Panel-car.sgmodule](../Module/Panel/YFamily-Panel-car.sgmodule) |  |
-| [🎨面板·今日辟谣](https://yfamilys.com/sgmodule/rumors.sgmodule) | [YFamily-Panel-rumors.sgmodule](../Module/Panel/YFamily-Panel-rumors.sgmodule) |  |
-| [🎨面板·限免APP](https://yfamilys.com/sgmodule/appsdoor.sgmodule) | [YFamily-Panel-appsdoor.sgmodule](../Module/Panel/YFamily-Panel-appsdoor.sgmodule) |  |
-| [🎨面板·平台热榜](https://yfamilys.com/sgmodule/hotoday.sgmodule) | [YFamily-Panel-hotoday.sgmodule](../Module/Panel/YFamily-Panel-hotoday.sgmodule) |  |
-| [🎨面板·QQ音乐热歌榜](https://yfamilys.com/sgmodule/qm.sgmodule) | [YFamily-Panel-qm.sgmodule](../Module/Panel/YFamily-Panel-qm.sgmodule) |  |
-| [🎨面板·网易云热歌榜](https://yfamilys.com/sgmodule/nm.sgmodule) | [YFamily-Panel-nm.sgmodule](../Module/Panel/YFamily-Panel-nm.sgmodule) |  |
-| [🎨面板·酷狗音乐热歌榜](https://yfamilys.com/sgmodule/km.sgmodule) | [YFamily-Panel-km.sgmodule](../Module/Panel/YFamily-Panel-km.sgmodule) |  |
-| [🎨面板·Billboard](https://yfamilys.com/sgmodule/bb100.sgmodule) | [YFamily-Panel-bb100.sgmodule](../Module/Panel/YFamily-Panel-bb100.sgmodule) |  |
-| [🎨面板·新书速递](https://yfamilys.com/sgmodule/book.sgmodule) | [YFamily-Panel-book.sgmodule](../Module/Panel/YFamily-Panel-book.sgmodule) |  |
-| [🎨面板·热映电影](https://yfamilys.com/sgmodule/movie.sgmodule) | [YFamily-Panel-movie.sgmodule](../Module/Panel/YFamily-Panel-movie.sgmodule) |  |
-| [🎨面板·电视热度榜](https://yfamilys.com/sgmodule/tv.sgmodule) | [YFamily-Panel-tv.sgmodule](../Module/Panel/YFamily-Panel-tv.sgmodule) |  |
-| [🎨面板·天气](https://yfamilys.com/sgmodule/tianqi.sgmodule) | [YFamily-Panel-tianqi.sgmodule](../Module/Panel/YFamily-Panel-tianqi.sgmodule) |  |
-| [🎨面板·汇率](https://yfamilys.com/sgmodule/rates.sgmodule) | [YFamily-Panel-rates.sgmodule](../Module/Panel/YFamily-Panel-rates.sgmodule) |  |
-| [🎨面板·汇率·加密货币](https://yfamilys.com/sgmodule/crypto.sgmodule) | [YFamily-Panel-crypto.sgmodule](../Module/Panel/YFamily-Panel-crypto.sgmodule) |  |
-| [🎨面板·油价](https://yfamilys.com/sgmodule/oil.sgmodule) | [YFamily-Panel-oil.sgmodule](../Module/Panel/YFamily-Panel-oil.sgmodule) |  |
-| [🎨面板·生活指数](https://yfamilys.com/sgmodule/lifeindex.sgmodule) | [YFamily-Panel-lifeindex.sgmodule](../Module/Panel/YFamily-Panel-lifeindex.sgmodule) |  |
-| [🎨面板·历史上的今天](https://yfamilys.com/sgmodule/histoday.sgmodule) | [YFamily-Panel-histoday.sgmodule](../Module/Panel/YFamily-Panel-histoday.sgmodule) |  |
-| [🎨面板·节点信息](https://yfamilys.com/sgmodule/ip-api.sgmodule) | [YFamily-Panel-ip-api.sgmodule](../Module/Panel/YFamily-Panel-ip-api.sgmodule) |  |
-| [🎨面板·流媒检测](https://yfamilys.com/sgmodule/media.sgmodule) | [YFamily-Panel-media.sgmodule](../Module/Panel/YFamily-Panel-media.sgmodule) |  |
-| [🎨面板·GPT检测](https://yfamilys.com/sgmodule/gpt.sgmodule) | [YFamily-Panel-gpt.sgmodule](../Module/Panel/YFamily-Panel-gpt.sgmodule) |  |
-| [🎨面板·机场信息](https://yfamilys.com/sgmodule/sub.sgmodule) | [YFamily-Panel-sub.sgmodule](../Module/Panel/YFamily-Panel-sub.sgmodule) |  |
+| [面板·美国汽车消费者报告](https://yfamilys.com/sgmodule/car.sgmodule) | [YFamily-Panel-car.sgmodule](../Module/Panel/YFamily-Panel-car.sgmodule) |  |
+| [面板·今日辟谣](https://yfamilys.com/sgmodule/rumors.sgmodule) | [YFamily-Panel-rumors.sgmodule](../Module/Panel/YFamily-Panel-rumors.sgmodule) |  |
+| [面板·限免APP](https://yfamilys.com/sgmodule/appsdoor.sgmodule) | [YFamily-Panel-appsdoor.sgmodule](../Module/Panel/YFamily-Panel-appsdoor.sgmodule) |  |
+| [面板·平台热榜](https://yfamilys.com/sgmodule/hotoday.sgmodule) | [YFamily-Panel-hotoday.sgmodule](../Module/Panel/YFamily-Panel-hotoday.sgmodule) |  |
+| [面板·QQ音乐热歌榜](https://yfamilys.com/sgmodule/qm.sgmodule) | [YFamily-Panel-qm.sgmodule](../Module/Panel/YFamily-Panel-qm.sgmodule) |  |
+| [面板·网易云热歌榜](https://yfamilys.com/sgmodule/nm.sgmodule) | [YFamily-Panel-nm.sgmodule](../Module/Panel/YFamily-Panel-nm.sgmodule) |  |
+| [面板·酷狗音乐热歌榜](https://yfamilys.com/sgmodule/km.sgmodule) | [YFamily-Panel-km.sgmodule](../Module/Panel/YFamily-Panel-km.sgmodule) |  |
+| [面板·Billboard](https://yfamilys.com/sgmodule/bb100.sgmodule) | [YFamily-Panel-bb100.sgmodule](../Module/Panel/YFamily-Panel-bb100.sgmodule) |  |
+| [面板·新书速递](https://yfamilys.com/sgmodule/book.sgmodule) | [YFamily-Panel-book.sgmodule](../Module/Panel/YFamily-Panel-book.sgmodule) |  |
+| [面板·热映电影](https://yfamilys.com/sgmodule/movie.sgmodule) | [YFamily-Panel-movie.sgmodule](../Module/Panel/YFamily-Panel-movie.sgmodule) |  |
+| [面板·电视热度榜](https://yfamilys.com/sgmodule/tv.sgmodule) | [YFamily-Panel-tv.sgmodule](../Module/Panel/YFamily-Panel-tv.sgmodule) |  |
+| [面板·天气](https://yfamilys.com/sgmodule/tianqi.sgmodule) | [YFamily-Panel-tianqi.sgmodule](../Module/Panel/YFamily-Panel-tianqi.sgmodule) |  |
+| [面板·汇率](https://yfamilys.com/sgmodule/rates.sgmodule) | [YFamily-Panel-rates.sgmodule](../Module/Panel/YFamily-Panel-rates.sgmodule) |  |
+| [面板·汇率·加密货币](https://yfamilys.com/sgmodule/crypto.sgmodule) | [YFamily-Panel-crypto.sgmodule](../Module/Panel/YFamily-Panel-crypto.sgmodule) |  |
+| [面板·油价](https://yfamilys.com/sgmodule/oil.sgmodule) | [YFamily-Panel-oil.sgmodule](../Module/Panel/YFamily-Panel-oil.sgmodule) |  |
+| [面板·生活指数](https://yfamilys.com/sgmodule/lifeindex.sgmodule) | [YFamily-Panel-lifeindex.sgmodule](../Module/Panel/YFamily-Panel-lifeindex.sgmodule) |  |
+| [面板·历史上的今天](https://yfamilys.com/sgmodule/histoday.sgmodule) | [YFamily-Panel-histoday.sgmodule](../Module/Panel/YFamily-Panel-histoday.sgmodule) |  |
+| [面板·节点信息](https://yfamilys.com/sgmodule/ip-api.sgmodule) | [YFamily-Panel-ip-api.sgmodule](../Module/Panel/YFamily-Panel-ip-api.sgmodule) |  |
+| [面板·流媒检测](https://yfamilys.com/sgmodule/media.sgmodule) | [YFamily-Panel-media.sgmodule](../Module/Panel/YFamily-Panel-media.sgmodule) |  |
+| [面板·GPT检测](https://yfamilys.com/sgmodule/gpt.sgmodule) | [YFamily-Panel-gpt.sgmodule](../Module/Panel/YFamily-Panel-gpt.sgmodule) |  |
+| [面板·机场信息](https://yfamilys.com/sgmodule/sub.sgmodule) | [YFamily-Panel-sub.sgmodule](../Module/Panel/YFamily-Panel-sub.sgmodule) |  |
 | [Four in One](https://yfamilys.com/module/4in1.module) | [YFamily-4in1.sgmodule](../Module/Enhancement/YFamily-4in1.sgmodule) |  |
 | [BingAI for Safari](https://yfamilys.com/module/bfs.module) | [YFamily-bfs.sgmodule](../Module/Enhancement/YFamily-bfs.sgmodule) |  |
 | [去广告轻量版](https://yfamilys.com/module/adlite.sgmodule) | [YFamily-adlite.sgmodule](../Module/AdBlock/YFamily-adlite.sgmodule) |  |

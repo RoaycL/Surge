@@ -3,7 +3,7 @@
   "modules": [
     {
       "url": "https://yfamilys.com/sgmodule/car.sgmodule",
-      "title": "🎨面板·美国汽车消费者报告",
+      "title": "面板·美国汽车消费者报告",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-car.sgmodule",
       "sha256": "10779638419c97f8d34ff11843693bb00c68e103cb2467e2b94ca1cc5bb72d77",
@@ -15,7 +15,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/rumors.sgmodule",
-      "title": "🎨面板·今日辟谣",
+      "title": "面板·今日辟谣",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-rumors.sgmodule",
       "sha256": "e38530a15b76b7eb001a6bc450ae66480a6e6eddfd4b3b62438313c16b858825",
@@ -27,7 +27,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/appsdoor.sgmodule",
-      "title": "🎨面板·限免APP",
+      "title": "面板·限免APP",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-appsdoor.sgmodule",
       "sha256": "d67aaaacfe3b123a2b5634426a5e259226556e10021370e9f47b198c1fe5ed03",
@@ -39,7 +39,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/hotoday.sgmodule",
-      "title": "🎨面板·平台热榜",
+      "title": "面板·平台热榜",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-hotoday.sgmodule",
       "sha256": "eba1547a287f3445022e46ff0906de640cad8b3237e8303ca925ca5283cfc78a",
@@ -51,7 +51,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/qm.sgmodule",
-      "title": "🎨面板·QQ音乐热歌榜",
+      "title": "面板·QQ音乐热歌榜",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-qm.sgmodule",
       "sha256": "ab109dc60a730bf4afb24a044291e76dab7fc11c5a6cf0aabe44dcb7eb276054",
@@ -63,7 +63,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/nm.sgmodule",
-      "title": "🎨面板·网易云热歌榜",
+      "title": "面板·网易云热歌榜",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-nm.sgmodule",
       "sha256": "2fcea4a607bd0e96dd6ad0866ea9f5e3b12d96303e08d0d66d65c044973da436",
@@ -75,7 +75,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/km.sgmodule",
-      "title": "🎨面板·酷狗音乐热歌榜",
+      "title": "面板·酷狗音乐热歌榜",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-km.sgmodule",
       "sha256": "7690f8cd8221aee20868adb85e5ff45ddcc2ba21a2c79957be4e97b1775c29b3",
@@ -87,7 +87,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/bb100.sgmodule",
-      "title": "🎨面板·Billboard",
+      "title": "面板·Billboard",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-bb100.sgmodule",
       "sha256": "a4511138928e6a8d3768b305c2cfea691790658c8c19b4de4aee8a54d510ac6f",
@@ -99,7 +99,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/book.sgmodule",
-      "title": "🎨面板·新书速递",
+      "title": "面板·新书速递",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-book.sgmodule",
       "sha256": "a9039273de4b4ebbd0c4434f160d637aee84f54d39c52a23684efec442d58ab6",
@@ -111,7 +111,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/movie.sgmodule",
-      "title": "🎨面板·热映电影",
+      "title": "面板·热映电影",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-movie.sgmodule",
       "sha256": "296890b41225ff425434e38ef043a9a795e14895885c5ad910ba45e819c5639a",
@@ -123,7 +123,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/tv.sgmodule",
-      "title": "🎨面板·电视热度榜",
+      "title": "面板·电视热度榜",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-tv.sgmodule",
       "sha256": "ea49ad89aec80e6a549343fd2ad356d4a50280ade825f712d0ae448635f25f83",
@@ -135,7 +135,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/tianqi.sgmodule",
-      "title": "🎨面板·天气",
+      "title": "面板·天气",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-tianqi.sgmodule",
       "sha256": "0aa10f4391236ceacc35299c17dc3ebc834f3edad0b93db618930271d355f9b9",
@@ -147,7 +147,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/rates.sgmodule",
-      "title": "🎨面板·汇率",
+      "title": "面板·汇率",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-rates.sgmodule",
       "sha256": "5a780b0d7e76106be6258f6935e3e2d3c44ee5b190059f9bf5e5b90a3d131a42",
@@ -159,7 +159,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/crypto.sgmodule",
-      "title": "🎨面板·汇率·加密货币",
+      "title": "面板·汇率·加密货币",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-crypto.sgmodule",
       "sha256": "818c78a3820ca9be5b58da24010a4cf2d34339d6bc31d885c8cdac48bffe0e95",
@@ -171,7 +171,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/oil.sgmodule",
-      "title": "🎨面板·油价",
+      "title": "面板·油价",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-oil.sgmodule",
       "sha256": "9e7512e2a5e47d5fe4973195068cf79dd165446aef84b9e94fc77c7014224551",
@@ -183,7 +183,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/lifeindex.sgmodule",
-      "title": "🎨面板·生活指数",
+      "title": "面板·生活指数",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-lifeindex.sgmodule",
       "sha256": "68e550ead2dbbad5e5966881f1d5dd69fcdc5fefcd71fb98f057df7e8cd82dbc",
@@ -195,7 +195,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/histoday.sgmodule",
-      "title": "🎨面板·历史上的今天",
+      "title": "面板·历史上的今天",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-histoday.sgmodule",
       "sha256": "289db369ab54a83d748fa7541e8c2e60cff1e4f3f6596f51c2b50c9b79346289",
@@ -207,7 +207,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/ip-api.sgmodule",
-      "title": "🎨面板·节点信息",
+      "title": "面板·节点信息",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-ip-api.sgmodule",
       "sha256": "b076913324d0972d0fd070e67573fa7c1045f04ae28849a563e63a85281d3ea1",
@@ -219,7 +219,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/media.sgmodule",
-      "title": "🎨面板·流媒检测",
+      "title": "面板·流媒检测",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-media.sgmodule",
       "sha256": "d392709420dd1ea15d54d1eb0b3591f0121708688f4948ab9418cba2e23b5170",
@@ -231,7 +231,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/gpt.sgmodule",
-      "title": "🎨面板·GPT检测",
+      "title": "面板·GPT检测",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-gpt.sgmodule",
       "sha256": "b2adddbfb2908917dcebaa43ce902865e98ffc68e55dc70063d5d4fa86b34e37",
@@ -243,7 +243,7 @@
     },
     {
       "url": "https://yfamilys.com/sgmodule/sub.sgmodule",
-      "title": "🎨面板·机场信息",
+      "title": "面板·机场信息",
       "group": "Panel",
       "source": "upstreams/yfamilys/sources/sgmodule-sub.sgmodule",
       "sha256": "ae908b8c98aa78c2d3a4e9bac699a6c5480a3c89af800995d77994d238f221ad",
