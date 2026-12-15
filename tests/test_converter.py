@@ -38,7 +38,8 @@ class ConverterTests(unittest.TestCase):
         recorded = json.loads(outputs['upstreams/lock.json'])['sha256']
         old = json.loads((converter.ROOT / 'upstreams/lock.json').read_text())['sha256']
         self.assertEqual(recorded[converter.SOURCES['Weibo']], old[converter.SOURCES['Weibo']])
-        self.assertEqual(recorded[converter.WEIBO_MISSING_SCRIPT], old[converter.WEIBO_MISSING_SCRIPT])
+        weibo_lite = 'https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_lite.js'
+        self.assertEqual(recorded[weibo_lite], old[weibo_lite])
 
     def test_unknown_action_fails(self):
         with self.assertRaises(ValueError):

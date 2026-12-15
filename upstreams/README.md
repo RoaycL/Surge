@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 拼多多 | ZenmoFeiShi/Qx/Pinduoduo.snippet | 自动抓取，保留 jq 表达式，使用原生 Body Rewrite / Map Local |
 | 黑料净化 | ZenmoFeiShi/Qx/hlwxx_remove_ads.snippet | 自动抓取规则及关联脚本 |
-| 微博 | fmz200/wool_scripts/QuantumultX/rewrite/weibo.snippet | 自动抓取规则及关联脚本，保留 UA 条件及规则顺序 |
+| 微博 | fmz200/wool_scripts/QuantumultX/rewrite/split/partW/WeiBo.snippet | 自动抓取规则及关联脚本，保留 UA 条件及规则顺序 |
 | 腾讯视频 | ZenmoFeiShi/Qx/TxvideoAD.snippet | 自动抓取，按已知二进制接口适配；不代表已解决开屏漏拦截 |
 | 番茄小说 | 用户提供的 `FanQieNovel.plugin` 快照 | 静态，不跟踪上游 |
 

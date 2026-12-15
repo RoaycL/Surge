@@ -20,7 +20,7 @@ RAW = 'https://raw.githubusercontent.com/RoaycL/Surge/main/'
 SOURCES = {
     'Pinduoduo': 'https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Pinduoduo.snippet',
     'hlwxx_remove_ads': 'https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/hlwxx_remove_ads.snippet',
-    'Weibo': 'https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/weibo.snippet',
+    'Weibo': 'https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partW/WeiBo.snippet',
     'TxvideoAD': 'https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TxvideoAD.snippet',
 }
 WEIBO_MISSING_SCRIPT = 'https://raw.githubusercontent.com/Keywos/rule/master/script/weibo_us/js/index.js'
@@ -29,6 +29,7 @@ SCRIPT_ALLOWLIST = {
     WEIBO_MISSING_SCRIPT,
     'https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/template/req_replace_body.js',
     'https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js',
+    'https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_lite.js',
     'https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_main.js',
     'https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_launch.js',
     'https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js',
