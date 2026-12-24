@@ -578,7 +578,7 @@
       "title": "去广告融合版ultra max",
       "group": "AdBlock",
       "source": "upstreams/yfamilys/sources/module-adultramax.sgmodule",
-      "sha256": "2f3922e8329c39d20ab5666c3e222d9742ac83616aac7620196b9d0ee4e62931",
+      "sha256": "ea1ce70b2d474eecdd8abdaeada9bf76a520f77e644554afa4a76027f58e9d0b",
       "module": "Module/AdBlock/YFamily-adultramax.sgmodule",
       "notes": [],
       "dependencies": [
@@ -714,9 +714,6 @@
         "https://kelee.one/Resource/JavaScript/BabyTree/BabyTree_remove_ads.js",
         "https://kelee.one/Resource/JavaScript/Baidu_input_method/Baidu_input_method_remove_ads.js",
         "https://kelee.one/Resource/JavaScript/BaiduSearch/BaiduSearchHomePage_remove_ads.js",
-        "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js",
-        "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_response_kokoryh.js",
-        "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_json_kokoryh.js",
         "https://kelee.one/Resource/JavaScript/BiliComic/BiliComic_remove_ads.js",
         "https://kelee.one/Resource/JavaScript/Bixin/common_tab.js",
         "https://kelee.one/Resource/JavaScript/Bixin/my_page.js",
