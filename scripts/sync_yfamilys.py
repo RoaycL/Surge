@@ -48,7 +48,12 @@ def get_text(url, html=False):
     for attempt in range(3):
         try:
             request_slot()
-            with urlopen(Request(url, headers={'User-Agent': 'RoaycL-Surge-Upstream-Sync'}), timeout=25) as response:
+            headers = {
+                'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' if html else 'text/plain,*/*;q=0.8',
+                'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
+            }
+            with urlopen(Request(url, headers=headers), timeout=25) as response:
                 data = response.read(4_000_001)
             if len(data) > 4_000_000: raise ValueError('source exceeds 4 MB')
             text = data.decode('utf-8-sig').replace('\r\n', '\n').replace('\r', '\n')
@@ -210,7 +215,16 @@ def source_snapshot(item, rel, previous, offline):
 def sync(offline=False):
     if offline:
         items = json.loads((SNAPSHOT / 'index.json').read_text())
-    else: items = parse_index(get_text(INDEX, html=True))
+    else:
+        try:
+            items = parse_index(get_text(INDEX, html=True))
+        except ValueError as error:
+            http = error.__cause__
+            index_path = SNAPSHOT / 'index.json'
+            if not isinstance(http, HTTPError) or http.code not in (403, 404) or not index_path.is_file():
+                raise
+            print(f"::warning title=yfamilys index not refreshed::HTTP {http.code} at {INDEX}; using last verified index.json.", flush=True)
+            items = json.loads(index_path.read_text())
     old_path = SNAPSHOT / 'manifest.json'
     old = json.loads(old_path.read_text()) if old_path.exists() else {'modules':[]}
     previous = {m['url']: m for m in old['modules']}
