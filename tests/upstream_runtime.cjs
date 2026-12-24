@@ -79,7 +79,8 @@ assert.equal(run('hlwxx_remove_ads', 'https://97baoliao.com/storage/static/popup
 assert.equal(run('hlwxx_remove_ads', 'https://stats.kwvprfcr.xyz/a').response.status, 404);
 r = run('hlwxx_remove_ads', 'https://hlwxx.com/article/123', {body: '<html><head></head><body><div class="bottom-ads">advert</div><p>article</p></body></html>'});
 assert.match(r.body, /<p>article<\/p>/);
-assert.doesNotMatch(r.body, /<div class="bottom-ads">advert/);
+assert.match(r.body, /<style id="qxhl-adblock">.*\.bottom-ads.*display:none!important/);
+assert.match(r.body, /<script id="qxhl-adblock-js">/);
 assert.deepEqual(run('hlwxx_remove_ads', 'https://hlwxx.com/article/123', {body: '{"keep":1}'}), {});
 
 // Tencent binary API adapter: both known splash calls change, unrelated calls pass through.
