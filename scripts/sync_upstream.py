@@ -26,6 +26,7 @@ SOURCES = {
 WEIBO_MISSING_SCRIPT = 'https://raw.githubusercontent.com/Keywos/rule/master/script/weibo_us/js/index.js'
 SCRIPT_ALLOWLIST = {
     'https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/hlwxx_remove_ads.js',
+    'https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/hlwxx_remove_ads.js?v=2.1.0',
     WEIBO_MISSING_SCRIPT,
     'https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/template/req_replace_body.js',
     'https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js',
