@@ -2897,6 +2897,7 @@ DOMAIN,ad.maoyan.com,REJECT
 DOMAIN,e.jparking.cn,REJECT
 DOMAIN,ad.lovefree.cc,REJECT
 DOMAIN-SUFFIX,adwanji.com,REJECT
+DOMAIN,ad-sdk-config.youdao.com,REJECT
 DOMAIN,push.m.youku.com,DIRECT
 DOMAIN,un-acs.youku.com,DIRECT
 DOMAIN,dorangesource.alicdn.com,DIRECT
@@ -4181,7 +4182,18 @@ http-response-jq (?i)^https:\/\/color\.jddj\.com\/client\.action\?(?:[^#?&]+&)*f
 http-response-jq (?i)^https:\/\/api\.m\.jd\.com\/client\.action$ 'delpaths([["data","searchDTO","searchWords"]])'
 http-response-jq (?i)^https:\/\/api\.m\.jd\.com\/client\.action$ 'delpaths([["data","wishlistDTO","bubbleTip"]])'
 http-response-jq (?i)^https:\/\/api\.m\.jd\.com\/client\.action$ '.data.tabList |= (map(select(.code == "recommendation" or .code == "find_food")) | map(if .code == "recommendation" then .dpHomeFeedTabResultDTOList = .dpHomeFeedTabResultDTOList[0:2] else . end | .dpHomeBannerResultDTOList = []))'
-http-response-jq (?i)http-response 'delpaths([["^https:\\/\\/api\\","ksedt\\","com\\/api\\/config\\/"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","homead"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","h5_promotion_page"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","advert_interval"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","abtest_h5url"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","launchApp"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","goucheConfig"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","gouche"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","mainLiveConfig"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","discover"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","adSdkSwitch4testPointVideo"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","adSdkSwitch4simulationExam"]])'
+http-response-jq (?i)^https:\/\/api\.ksedt\.com\/api\/config\/ 'delpaths([["result","examPageLoadADSwitch"]])'
 http-response-jq (?i)^https:?\/\/switch.jumpvg.com\/jump\/getlaunchad\/v2$ 'del(.data.adList)|.data.launchAd.showType=0'
 http-response-jq (?i)^https:?\/\/switch.jumpvg.com\/jump\/recommend\/ad_conf$ '.data=[]'
 http-response-jq (?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ 'delpaths([["data","adTimeoutReport"]])'
@@ -7357,7 +7369,7 @@ http:\/\/dili.sqcosmos.com\/jiekou\/endpage\/ad data-type=text data="{}" status-
 (?i)^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zybk\/api\/pop\/index\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zyapi\/bookstore\/user\/mytab\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zyboot\/activity\/mytab\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-(?i)https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zyam\/app\/app\.php\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zyam\/app\/app\.php\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^http:\/\/weatherapi\.ccqyj\.com\/server\/listsv\d$ data-type=text data="{\"data\":[{\"title\":\"小工具\",\"type\":1,\"sort\":1,\"id\":\"5d5fb7c41a0c40015679a3e3\",\"list\":[{\"title\":\"主题皮肤\",\"groupId\":\"5d5fb7c41a0c40015679a3e3\",\"image\":\"http://cdn.weather.nineton.cn/b52be26ae06f6824d171375d0dac51f1.png\",\"dark_icon\":\"http://cdn.weather.nineton.cn/e714ad6421965c8368ca6af438acde36.png\",\"type\":1,\"protocol\":\"ntweather://opentheme\",\"sort\":1103,\"version\":814,\"rightVersion\":0,\"symbol\":1}]}],\"code\":1,\"info\":\"ok\"}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/dj\.palmestore\.com\/djad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/dj\.palmestore\.com\/zybk\/api\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
